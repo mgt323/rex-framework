@@ -1,0 +1,17 @@
+{
+  "rex_model": "rex1",
+  "standard": "ecpri",
+  "connection_strategy": "dynamic_pool",
+  "ecpri_mode": "multiuser",
+  "command_registry": "ecpri_rex1",
+  "host": "127.0.0.1",
+  "rex_api_module_path": null,
+  "port_pool": { "min": 1120, "max": 1125 },
+  "timeouts": { "connect_s": 5, "command_s": 30 },
+  "exclusive_ports": true,
+  "channels": [
+    { "id": "QSFP0/CH1", "channel": 0, "enabled": true },
+    { "id": "QSFP0/CH2", "channel": 1, "enabled": true },
+    { "id": "SFP0/CH1", "channel": 8, "enabled": true }
+  ]
+}

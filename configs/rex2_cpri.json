@@ -1,0 +1,20 @@
+{
+  "rex_model": "rex2",
+  "standard": "cpri",
+  "command_registry": "cpri_rex2",
+  "host": "127.0.0.1",
+  "timeouts": { "connect_s": 5, "command_s": 30 },
+  "line_ending": "\n",
+  "ready_token": "Ready",
+  "exclusive_ports": true,
+  "links": [
+    { "id": "SFP0", "port": 3000, "enabled": true },
+    { "id": "SFP1", "port": 3001, "enabled": true },
+    { "id": "QSFP0Ch0", "port": 3002, "enabled": true },
+    { "id": "QSFP1Ch0", "port": 3003, "enabled": true },
+    { "id": "QSFP0Ch1", "port": 3004, "enabled": true },
+    { "id": "QSFP0Ch2", "port": 3005, "enabled": true },
+    { "id": "QSFP1Ch1", "port": 3007, "enabled": true },
+    { "id": "QSFP1Ch2", "port": 3008, "enabled": true }
+  ]
+}

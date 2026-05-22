@@ -1,0 +1,47 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "rex-framework"
+version = "0.1.0"
+description = "Modular pytest framework for REX hardware testing (CPRI socket + eCPRI API)"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "pydantic>=2.0",
+    "pytest>=8.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "ruff>=0.4",
+    "pytest-xdist>=3.5",
+]
+
+[project.entry-points.pytest11]
+rex = "rex.pytest_plugin"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/rex"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "rex1: REX1 hardware profile",
+    "rex2: REX2 hardware profile",
+    "cpri: CPRI standard tests",
+    "ecpri: eCPRI standard tests",
+    "ecpri_multiuser: eCPRI multiuser / dynamic pool",
+    "ecpri_single_user: eCPRI single user port 1111",
+    "link(id): require specific optical link or channel id",
+    "requires_rex: requires connected REX device",
+]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP"]

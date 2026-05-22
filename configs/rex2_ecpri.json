@@ -1,0 +1,21 @@
+{
+  "rex_model": "rex2",
+  "standard": "ecpri",
+  "connection_strategy": "static",
+  "ecpri_mode": "multiuser",
+  "command_registry": "ecpri_rex2",
+  "host": "127.0.0.1",
+  "rex_api_module_path": null,
+  "timeouts": { "connect_s": 5, "command_s": 30 },
+  "exclusive_ports": true,
+  "channels": [
+    { "id": "SFP0", "channel": 0, "port": 1120, "enabled": true },
+    { "id": "SFP1", "channel": 1, "port": 1121, "enabled": true },
+    { "id": "QSFP0/CH1", "channel": 2, "port": 1122, "enabled": true },
+    { "id": "QSFP1/CH1", "channel": 3, "port": 1123, "enabled": true },
+    { "id": "QSFP0/CH2", "channel": 4, "port": 1124, "enabled": true },
+    { "id": "QSFP0/CH3", "channel": 5, "port": 1125, "enabled": true },
+    { "id": "QSFP1/CH2", "channel": 6, "port": 1126, "enabled": true },
+    { "id": "QSFP1/CH3", "channel": 7, "port": 1127, "enabled": true }
+  ]
+}
