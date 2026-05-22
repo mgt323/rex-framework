@@ -20,6 +20,14 @@ Offline tests use the built-in API stub. With a real REX:
 pytest --rex-config configs/rex1_cpri.json --rex-host 192.168.1.10
 ```
 
+CPRI hardware check (ACTUALSTATUS + `State` line A/B/C/D/EF/G):
+
+```bash
+pytest -m "cpri and requires_rex" --rex-config configs/rex1_cpri.json --rex-host 192.168.1.10
+```
+
+Skip hardware tests locally: `pytest --rex-skip-offline` (or leave default host `127.0.0.1` without `--rex-host`).
+
 ## CPRI vs eCPRI
 
 | Standard | How to connect | Example |

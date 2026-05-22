@@ -62,9 +62,32 @@ def pytest_configure(config: pytest.Config) -> None:
         config._rex_link_catalog = None  # type: ignore[attr-defined]
 
 
+def _skip_requires_rex(item: pytest.Item) -> str | None:
+    """Return skip reason when a hardware test should not run, else ``None``."""
+    if item.get_closest_marker("requires_rex") is None:
+        return None
+    if item.config.getoption("--rex-skip-offline"):
+        return "requires_rex skipped (--rex-skip-offline)"
+    rex_config = getattr(item.config, "_rex_config", None)
+    if rex_config is None:
+        return None
+    if item.config.getoption("--rex-host"):
+        return None
+    host = rex_config.host.strip().lower()
+    if host in ("127.0.0.1", "localhost", "::1"):
+        return (
+            "requires_rex skipped (offline host; set --rex-host to the REX device IP)"
+        )
+    return None
+
+
 @pytest.hookimpl(tryfirst=True)
 def pytest_runtest_setup(item: pytest.Item) -> None:
-    """Skip tests marked ``@pytest.mark.link(id)`` when id is not in catalog."""
+    """Skip hardware tests offline and link-marker tests when link is disabled."""
+    skip_reason = _skip_requires_rex(item)
+    if skip_reason:
+        pytest.skip(skip_reason)
+
     marker = item.get_closest_marker("link")
     if marker is None or not marker.args:
         return

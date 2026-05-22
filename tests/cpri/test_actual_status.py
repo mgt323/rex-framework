@@ -10,6 +10,7 @@ import pytest
 
 from rex.config import load_config
 from rex.cpri.session import CpriSession
+from rex.cpri.states import CPRI_STATE_CODES, parse_cpri_state_from_lines
 from rex.transport.links import LinkCatalog
 
 
@@ -55,3 +56,27 @@ def test_actual_status_marker_skips_when_disabled(
 ) -> None:
     """Link marker passes when SFP0 is enabled in active catalog."""
     assert link_catalog.is_enabled("SFP0")
+
+
+@pytest.mark.cpri
+@pytest.mark.requires_rex
+@pytest.mark.link("SFP0")
+def test_actual_status_cpri_state_on_hardware(rex_session: CpriSession) -> None:
+    """
+    On a reachable REX, ACTUALSTATUS returns a CPRI state line (State A–G / EF).
+
+    Skipped offline (default host 127.0.0.1) or with ``--rex-skip-offline``.
+    Run against lab hardware::
+
+        pytest -m "cpri and requires_rex" --rex-host <REX_IP> --rex-config configs/rex1_cpri.json
+    """
+    if rex_session.config.standard != "cpri":
+        pytest.skip("CPRI config profile required")
+    result = rex_session.actual_status("SFP0")
+    assert result.raw_body.strip(), "ACTUALSTATUS returned empty body"
+    state = parse_cpri_state_from_lines(result.lines)
+    assert state is not None, (
+        f"Expected a State line ({', '.join(CPRI_STATE_CODES)}) in response:\n"
+        f"{result.raw_body}"
+    )
+    assert state in CPRI_STATE_CODES
